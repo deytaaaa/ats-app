@@ -1,44 +1,46 @@
 'use client'
 
 import * as React from 'react'
-
 import type { ApplicationStatus } from '../../types/application'
-
-import { Card } from '../ui/Card'
 
 export default function StatusChart({
   data,
+  className,
 }: {
   data: Array<{ status: ApplicationStatus; count: number }>
+  className?: string
 }) {
-  // Minimal placeholder without recharts to avoid runtime/chart config issues.
-  // StatusCard will be rendered as list; avoids additional dependencies.
   const total = data.reduce((acc, d) => acc + d.count, 0)
 
   return (
-    <Card className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
-      <div className="flex items-center justify-between">
-        <div className="text-sm font-medium text-gray-900">Application Status</div>
-      </div>
+    <div className={`bg-white border border-gray-200 rounded-xl shadow-sm p-6 h-full ${className ?? ''}`}>
+      <div className="text-base font-semibold text-gray-900 mb-4">Application Status</div>
 
-      <div className="mt-4 space-y-3">
-        {data.map((d) => {
-          const pct = total ? Math.round((d.count / total) * 100) : 0
-          return (
-            <div key={d.status} className="flex items-center justify-between gap-4">
-              <div className="text-sm text-gray-700">{d.status}</div>
-              <div className="text-sm font-semibold text-gray-900">{d.count}</div>
-              <div className="w-24 h-2 rounded-full bg-gray-200 overflow-hidden">
-                <div
-                  className="h-full bg-blue-500 rounded-full"
-                  style={{ width: `${pct}%` }}
-                />
+      {data.length === 0 ? (
+        <div className="flex items-center justify-center h-32 text-sm text-gray-500">
+          No application data yet.
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {data.map((d) => {
+            const pct = total ? Math.round((d.count / total) * 100) : 0
+            return (
+              <div key={d.status}>
+                <div className="flex items-center justify-between mb-1">
+                  <div className="text-sm text-gray-700">{d.status}</div>
+                  <div className="text-sm font-semibold text-gray-900">{d.count}</div>
+                </div>
+                <div className="w-full h-2 rounded-full bg-gray-100 overflow-hidden">
+                  <div
+                    className="h-full bg-blue-500 rounded-full transition-all duration-500"
+                    style={{ width: `${pct}%` }}
+                  />
+                </div>
               </div>
-            </div>
-          )
-        })}
-      </div>
-    </Card>
+            )
+          })}
+        </div>
+      )}
+    </div>
   )
 }
-

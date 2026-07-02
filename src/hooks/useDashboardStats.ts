@@ -91,7 +91,7 @@ export function useDashboardStats() {
       // Fetch upcoming interviews without join
       const now = new Date()
       const to = new Date(now)
-      to.setDate(to.getDate() + 7)
+      to.setDate(to.getDate() + 365)
 
       const { data: upcomingRows, error: upcomingErr } = await supabase
         .from('interviews')

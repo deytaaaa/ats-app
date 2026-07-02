@@ -14,13 +14,13 @@ test.describe('Interviews', () => {
     await expect(page.locator('div').filter({ hasText: /^Interviews$/ }).first()).toBeVisible()
   })
 
-  test('Should show empty state when no interviews', async ({ page }) => {
+test('Should show empty state when no interviews', async ({ page }) => {
   await page.goto('/interviews')
   await page.waitForLoadState('networkidle')
-  // Check past interviews which may be empty
+  // Click Past to see if there are past interviews
   await page.getByRole('button', { name: 'Past' }).click()
   await page.waitForTimeout(1500)
-  // Just verify the page loaded correctly
+  // Just verify the table loads correctly
   await expect(page.locator('table')).toBeVisible({ timeout: 10000 })
 })
 
@@ -31,15 +31,19 @@ test.describe('Interviews', () => {
   await expect(page.getByRole('button', { name: 'Add' }).first()).toBeVisible({ timeout: 15000 })
 })
 
-  test('Should open interview form when Add is clicked', async ({ page }) => {
-  await page.goto('/interviews')
+test('Should open interview form when Add is clicked', async ({ page }) => {
+  const appId = '448e4738-b1aa-4443-9546-94c8a402c8db'
+  await page.goto(`/interviews?application_id=${appId}`)
   await page.waitForLoadState('networkidle')
   await page.waitForTimeout(2000)
+
+  // Click the top-right Add button
   await page.getByRole('button', { name: 'Add' }).nth(1).click()
   await page.waitForTimeout(1500)
-  await expect(
-    page.getByRole('button', { name: /save|submit|create/i }).first()
-  ).toBeVisible({ timeout: 15000 })
+
+  // Verify form appeared with Save button
+  await expect(page.getByText('Add interview')).toBeVisible({ timeout: 10000 })
+  await expect(page.getByRole('button', { name: 'Save' }).first()).toBeVisible({ timeout: 10000 })
 })
 
   test('Should add an interview successfully', async ({ page }) => {

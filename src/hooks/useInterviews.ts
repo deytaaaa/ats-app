@@ -12,7 +12,7 @@ import type {
 } from '../types/interview'
 
 export type InterviewsQuery = {
-  upcoming?: boolean // true = next 14 days, false = older
+  upcoming?: boolean | undefined
 }
 
 type SupabaseInterview = Omit<Interview, 'user_id'> & { user_id: string }
@@ -57,11 +57,12 @@ export function useInterviews() {
         .eq('user_id', userId)
         .order('interview_date', { ascending: true })
 
-      if (upcoming) {
-        q = q.gte('interview_date', now.toISOString()).lte('interview_date', to.toISOString())
-      } else {
+          if (upcoming === true) {
+        q = q.gte('interview_date', now.toISOString())
+      } else if (upcoming === false) {
         q = q.lt('interview_date', now.toISOString())
       }
+      // if upcoming is undefined, fetch all interviews
 
       const { data, error: queryErr } = await q
       if (queryErr) throw queryErr

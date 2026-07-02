@@ -133,7 +133,7 @@ export default function EditApplicationPage() {
 
     if (updErr) throw updErr
 
-    router.push(`/app/applications/${applicationId}`)
+    router.push(`/applications/${applicationId}`)
   }
 
   if (loading) {
@@ -148,7 +148,7 @@ export default function EditApplicationPage() {
     return (
       <div className="space-y-4">
         <div className="text-sm text-red-600">{error}</div>
-        <Button variant="secondary" onClick={() => router.push('/app/applications')}>
+        <Button variant="secondary" onClick={() => router.push('/applications')}>
           Back
         </Button>
       </div>
@@ -162,7 +162,7 @@ export default function EditApplicationPage() {
           <div className="text-lg font-semibold text-gray-900">Edit Application</div>
           <div className="text-sm text-gray-600">Update your job details and pipeline status.</div>
         </div>
-        <Button variant="secondary" onClick={() => router.push('/app/applications')}>
+        <Button variant="secondary" onClick={() => router.push('/applications')}>
           Back
         </Button>
       </div>
