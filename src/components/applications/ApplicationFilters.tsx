@@ -60,7 +60,7 @@ export default function ApplicationFilters({
           <div className="text-sm font-medium text-gray-900 mb-1">Status</div>
           <Select
             value={value.status}
-            onChange={(v) => update({ status: (v as ApplicationsFilters['status']) ?? 'All' })}
+            onChange={(e) => update({ status: e.target.value as ApplicationsFilters['status'] })}
             options={[
               { value: 'All', label: 'All' },
               ...STATUS_OPTIONS.map((s) => ({ value: s, label: s })),
@@ -72,8 +72,10 @@ export default function ApplicationFilters({
           <div className="text-sm font-medium text-gray-900 mb-1">Location</div>
           <Select
             value={value.locationType}
-            onChange={(v) =>
-              update({ locationType: (v as ApplicationsFilters['locationType']) ?? 'All' })
+            onChange={(e) =>
+              update({
+                locationType: e.target.value as ApplicationsFilters['locationType'],
+              })
             }
             options={[
               { value: 'All', label: 'All' },
@@ -88,7 +90,9 @@ export default function ApplicationFilters({
           <div className="text-sm font-medium text-gray-900 mb-1">Priority</div>
           <Select
             value={value.priority ?? 'All'}
-            onChange={(v) => update({ priority: (v as ApplicationsFilters['priority']) ?? 'All' })}
+            onChange={(e) =>
+              update({ priority: e.target.value as ApplicationsFilters['priority'] })
+            }
             options={[
               { value: 'All', label: 'All' },
               ...PRIORITY_OPTIONS.map((p) => ({ value: p, label: p })),
