@@ -111,7 +111,7 @@ export function useDashboardStats() {
             .from('applications')
             .select('company_name, job_title')
             .eq('id', r.application_id)
-            .single()
+            .maybeSingle()
 
           return {
             id: String(r.id),
